@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>貰い事故後の選択肢比較分析 - 修理 vs 新車購入</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+      line-height: 1.8;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 34px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 3px solid #667eea;
+    }
+    .header h1 {
+      font-size: 2.0em;
+      color: #667eea;
+      margin-bottom: 6px;
+    }
+    .header .subtitle { color: #666; font-size: 1.05em; margin-bottom: 6px; }
+    .header .date { color: #999; font-size: 0.95em; }
+
+    .summary-box {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 26px;
+      border-radius: 14px;
+      margin: 24px 0 30px;
+      box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+    }
+    .summary-box h2 { text-align: center; margin-bottom: 14px; font-size: 1.35em; }
+    .summary-result {
+      background: rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .summary-result .big { font-size: 1.6em; color: #ffeb3b; margin-top: 8px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .container { padding: 20px; }
+    }
+
+    .card {
+      border: 2px solid #e6e6e6;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      background: #fff;
+    }
+    .card .title {
+      color: #fff;
+      font-size: 1.15em;
+      font-weight: 800;
+      text-align: center;
+      padding: 16px;
+    }
+    .title.repair { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .title.new { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+
+    .content { padding: 18px; }
+    .section { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #eee; }
+    .section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .section h3 { color: #667eea; font-size: 1.05em; margin-bottom: 8px; }
+
+    .row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 0.98em; }
+    .label { color: #555; }
+    .val { font-weight: 800; }
+    .pos { color: #1e8e3e; }
+    .neg { color: #c62828; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 22px;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      background: #fff;
+    }
+    thead { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; }
+    th, td { padding: 12px 12px; border-bottom: 1px solid #eee; text-align: left; }
+    tbody tr:hover { background: #fafafa; }
+    .muted { color: #777; font-size: 0.95em; }
+
+    .notes {
+      margin-top: 22px;
+      background: #f3f6f9;
+      border-left: 6px solid #90a4ae;
+      border-radius: 12px;
+      padding: 16px 16px;
+    }
+    .notes h3 { margin-bottom: 8px; color: #37474f; }
+    .notes ul { padding-left: 18px; }
+    .notes li { margin: 6px 0; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3949ab;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>貰い事故後の選択肢比較分析</h1>
+      <div class="subtitle">修理して継続 vs 新車へ更新（残クレ3年→買取→中古車センター売却で条件統一）</div>
+      <div class="date">作成日: 2026年1月31日</div>
+    </div>
+
+    <div class="summary-box">
+      <h2>前提：慰謝料等 156万円を獲得できた場合</h2>
+      <div class="summary-result">
+        <div class="main">（修理側の支払条件を「月々8,500円＋ボーナス70,000円」に補正した概算）</div>
+        <div class="big">新車更新が概ね有利（差額は売却価格・残価で変動）</div>
+        <div class="muted">※数値は現時点の提示資料・ヒアリングに基づく「比較の枠組み」。実際は見積/査定で確定します。</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="title repair">A. 修理して乗り続ける</div>
+        <div class="content">
+          <div class="section">
+            <h3>支払い（～令和9年9月）</h3>
+            <div class="row"><span class="label">月々</span><span class="val">8,500円</span></div>
+            <div class="row"><span class="label">ボーナス</span><span class="val">70,000円/回</span></div>
+            <div class="row"><span class="label">残価（令和9年9月）</span><span class="val">2,178,000円</span></div>
+          </div>
+          <div class="section">
+            <h3>3年後の想定</h3>
+            <div class="row"><span class="label">買取後に中古車センターへ売却</span><span class="val">（修理歴あり）</span></div>
+            <div class="row"><span class="label">売却価格（仮置き）</span><span class="val">1,200,000円</span></div>
+          </div>
+          <div class="section">
+            <h3>主なメリット/デメリット</h3>
+            <div class="row"><span class="label">メリット</span><span class="val pos">初期持ち出し小</span></div>
+            <div class="row"><span class="label">デメリット</span><span class="val neg">修理歴で売却減</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="title new">B. 新車に更新する</div>
+        <div class="content">
+          <div class="section">
+            <h3>初期（概算）</h3>
+            <div class="row"><span class="label">保険金</span><span class="val">1,813,800円</span></div>
+            <div class="row"><span class="label">下取り</span><span class="val">1,000,000円</span></div>
+            <div class="row"><span class="label">返金等（概算）</span><span class="val">104,451円</span></div>
+          </div>
+          <div class="section">
+            <h3>新車の支払い（3年）</h3>
+            <div class="row"><span class="label">月々（仮）</span><span class="val">15,100円</span></div>
+            <div class="row"><span class="label">ボーナス（仮）</span><span class="val">100,000円×年2回</span></div>
+            <div class="row"><span class="label">残価（仮）</span><span class="val">2,200,000円</span></div>
+          </div>
+          <div class="section">
+            <h3>3年後の想定</h3>
+            <div class="row"><span class="label">買取後に中古車センターへ売却</span><span class="val">（無事故前提）</span></div>
+            <div class="row"><span class="label">売却価格（仮置き）</span><span class="val">2,800,000円</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>A. 修理継続</th>
+          <th>B. 新車更新</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>条件統一</strong></td>
+          <td>残クレ3年完了→買取→中古車センター売却</td>
+          <td>残クレ3年→買取→中古車センター売却</td>
+        </tr>
+        <tr>
+          <td><strong>月々/ボーナス</strong></td>
+          <td>8,500円 / 70,000円</td>
+          <td>15,100円 / 100,000円</td>
+        </tr>
+        <tr>
+          <td><strong>残価（買取額）</strong></td>
+          <td>2,178,000円</td>
+          <td>2,200,000円（仮）</td>
+        </tr>
+        <tr>
+          <td><strong>売却価格</strong></td>
+          <td>1,200,000円（仮：修理歴あり）</td>
+          <td>2,800,000円（仮：無事故）</td>
+        </tr>
+        <tr>
+          <td><strong>メリット</strong></td>
+          <td>初期手続きが少ない、現金流出が小さい</td>
+          <td>事故歴なしの車、売却価格が高い可能性、心理的負担が軽い</td>
+        </tr>
+        <tr>
+          <td><strong>デメリット</strong></td>
+          <td>修理歴で売却価格が下がる、事故車への心理抵抗</td>
+          <td>初期資金の組み立てが必要、納期待ち</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="notes">
+      <h3>次に確定させるべき数値（ここが決まると結論が固まります）</h3>
+      <ul>
+        <li><span class="pill">重要</span> 修理車（事故修理歴あり）の「3年後の買取後売却価格」：中古車センターの実査定</li>
+        <li><span class="pill">重要</span> 新車側の「3年後残価（買取額）」と「3年後売却価格」：残クレ条件・相場の確認</li>
+        <li><span class="pill">重要</span> 慰謝料・休業損害・評価損などの見込み（弁護士基準での試算）</li>
+      </ul>
+      <div class="muted" style="margin-top:10px;">
+        ※このページは「ボタンで見れる」閲覧用HTMLです。必要なら、上記の数値を最新資料に合わせて確定版へ更新します。
+      </div>
+    </div>
+  </div>
+</body>
+</html>
